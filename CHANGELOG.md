@@ -1,4 +1,12 @@
-﻿# Changelog
+# Changelog
+
+## Documentation update (2026-12-09)
+- Clarified that the tool manages heat generation through CPU performance limits and selected background-workload management; it does not directly control fan speed.
+- Explained that reduced workload may allow the built-in firmware fan controller to reduce fan speed, but this response is not guaranteed.
+- Clarified that 80 °C is the configured Windows protection intervention threshold, not a universal danger threshold or guaranteed maximum temperature.
+- Distinguished the optional UXTU Ryzen temperature limit from the Windows-based protection response.
+- Added notes about hardware, sensor, firmware, and cooling-system dependencies. No application code or runtime behaviour changed in this documentation-only update.
+
 
 ## v4.2 (2026-12-06)
 - Added an **always-on-top loading splash screen** with a live progress bar (`0% - 100%`) so users see immediate feedback while thermal protection initializes.
