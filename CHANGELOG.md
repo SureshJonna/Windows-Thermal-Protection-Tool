@@ -1,6 +1,8 @@
 # Changelog
 
 ## Documentation update (2026-12-09)
+- Identified the actual tested laptop configuration as Lenovo IdeaPad Gaming 3 15ACH6, Windows 11 Pro, Ryzen 7 5800H, and NVIDIA GTX 1650, with UXTU + PawnIO used for the Ryzen 80 °C hardware cap.
+- Distinguished the user's tested UXTU + PawnIO setup from the optional status of those components for other users.
 - Clarified that the tool manages heat generation through CPU performance limits and selected background-workload management; it does not directly control fan speed.
 - Explained that reduced workload may allow the built-in firmware fan controller to reduce fan speed, but this response is not guaranteed.
 - Clarified that 80 °C is the configured Windows protection intervention threshold, not a universal danger threshold or guaranteed maximum temperature.
