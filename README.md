@@ -4,7 +4,7 @@
 
 - **Author:** Suresh Jonnalagadda
 - **Platform:** Windows 10 / Windows 11 (64-bit)
-- **Tested On:** Windows 11 Pro (64-bit), **AMD Ryzen** processor + **NVIDIA GeForce GTX 1650** GPU (with UXTU for Ryzen 80 °C hardware cap)
+- **Tested On:** Lenovo IdeaPad Gaming 3 15ACH6 — Windows 11 Pro (64-bit), **AMD Ryzen 7 5800H** CPU + **NVIDIA GeForce GTX 1650** GPU, with **UXTU + PawnIO** configured for the Ryzen 80 °C hardware cap
 - **License:** All Rights Reserved (Personal Use Only)
 
 ---
@@ -22,7 +22,8 @@
 
 ## Tested Hardware & Compatibility
 Please check this before downloading so you know whether it fits your system:
-- **Tested & Verified On:** Windows 11 Pro with **AMD Ryzen CPU** + **NVIDIA GPU** (and optional **UXTU**).
+- **User-tested configuration:** Lenovo IdeaPad Gaming 3 15ACH6, Windows 11 Pro, **AMD Ryzen 7 5800H**, **NVIDIA GeForce GTX 1650**, with **UXTU + PawnIO** used for the Ryzen 80 °C hardware cap.
+- **General compatibility note:** UXTU + PawnIO are optional for other users. The core Windows protection features do not require them; the Ryzen hardware-cap feature does.
 - **General Windows 10/11 PCs (Desktops / Laptops / Tablets):** The core Windows Thermal Guard (ACPI thermal-zone monitoring + Windows CPU maximum-performance limiting + selected background-app cleanup) uses built-in Windows tools (`powercfg`, `WMI`).
 - **What Is Hardware-Specific:**
   - **UXTU 80 °C hardware cap (`--tctl-temp=80`)** is for **AMD Ryzen** processors only (automatically skipped if UXTU is not installed).
@@ -55,9 +56,10 @@ Windows Thermal Protection manages heat primarily by reducing heat generation—
 
 The optional UXTU temperature limit is a separate hardware-tuning feature for supported AMD Ryzen systems. It should not be confused with direct fan control.
 
-### UXTU vs. Windows Thermal Protection (Why Both Together Are Best)
-- **Windows Thermal Protection alone (No UXTU needed):** Uses Windows ACPI thermal-zone monitoring and, where the required sensors and Windows controls are available, applies CPU performance limiting and selected background-workload management at ≥ 80 °C. Hardware compatibility beyond the tested configuration has not been verified.
-- **UXTU + Windows Thermal Protection together (optional for supported AMD Ryzen systems):** UXTU can apply its configured Ryzen temperature limit when supported and correctly installed. This is separate from the Windows Thermal Protection response. The Windows tool continues to provide its own monitoring and workload-management response. Results depend on hardware, firmware, UXTU/PawnIO support, and configuration.
+### UXTU vs. Windows Thermal Protection (How They Work Together)
+- **In the tested setup:** This laptop was tested with **UXTU + PawnIO** alongside Windows Thermal Protection. UXTU + PawnIO provide the Ryzen hardware temperature cap; Windows Thermal Protection separately monitors temperatures and manages Windows CPU performance and selected background workloads.
+- **For other users — Windows Thermal Protection alone (No UXTU needed):** Uses Windows ACPI thermal-zone monitoring and, where the required sensors and Windows controls are available, applies CPU performance limiting and selected background-workload management at ≥ 80 °C. Hardware compatibility beyond the tested configuration has not been verified.
+- **For other supported AMD Ryzen users — UXTU + Windows Thermal Protection together (optional):** UXTU can apply its configured Ryzen temperature limit when supported and correctly installed. This is separate from the Windows Thermal Protection response. The Windows tool continues to provide its own monitoring and workload-management response. Results depend on hardware, firmware, UXTU/PawnIO support, and configuration.
 - In **v3.1**, if UXTU or PawnIO is not installed on an AMD Ryzen PC, a **Yes/No pop-up** explains this choice and lets you auto-download UXTU with one click—or click **No** to use Windows Thermal Protection alone.
 ---
 
