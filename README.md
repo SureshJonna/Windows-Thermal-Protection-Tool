@@ -4,7 +4,7 @@
 
 - **Author:** Suresh Jonnalagadda
 - **Platform:** Windows 10 / Windows 11 (64-bit)
-- **Tested On:** Lenovo IdeaPad Gaming 3 15ACH6 — Windows 11 Pro (64-bit), **AMD Ryzen 7 5800H** CPU + **NVIDIA GeForce GTX 1650** GPU, with **UXTU + PawnIO** configured for the Ryzen 80 °C hardware cap
+- **Tested On:** Lenovo IdeaPad Gaming 3 15ACH6 — Windows 11 Pro (64-bit), **AMD Ryzen 7 5800H** CPU + **NVIDIA GeForce GTX 1650** GPU, with **UXTU + PawnIO** configured for the Ryzen **85 °C** hardware cap (v4.3; previously 80 °C in v4.2)
 - **License:** All Rights Reserved (Personal Use Only)
 
 ---
@@ -39,10 +39,10 @@ Please check this before downloading so you know whether it fits your system:
 During heavy workloads (local AI models, video processing, or background updaters), a Windows PC's CPU and GPU temperatures can rise. Excessive heat may contribute to performance throttling, instability, or unexpected shutdowns. Actual temperatures depend on the hardware, workload, cooling condition, and firmware.
 
 **Windows Thermal Protection** was built to help manage heat generation during demanding workloads while avoiding the closure or throttling of designated AI and work apps:
-1. **Optional Ryzen 80 °C Cap (UXTU):** If **Universal x86 Tuning Utility (UXTU)** is installed (or placed in a `UXTU\` subfolder), it applies `--tctl-temp=80` at startup.
-2. **Continuous Sensor Guard:** Checks Windows ACPI thermal sensors and NVIDIA GPU temperatures every **30 seconds**.
-3. **Thermal Protection Mode (≥ 80 °C):** Switches to the **Balanced** power plan, sets Windows maximum CPU performance to **60%** (55% on battery), closes selected background applications, lowers CPU priority for selected heavy non-AI processes (while protecting designated AI/work apps), and shows a tray alert. This is a protective intervention threshold; it does not mean that 80 °C is inherently unsafe for every processor.
-4. **Automatic Recovery (≤ 68 °C):** Restores normal **Balanced** CPU speed (100% AC / 90% battery) once the PC cools down.
+1. **Optional Ryzen 85 °C Cap (UXTU, v4.3):** If **Universal x86 Tuning Utility (UXTU)** is installed (or placed in a `UXTU\` subfolder), it applies `--tctl-temp=85` at login and after waking from sleep (`v4.3/install-tasks.ps1`).
+2. **Continuous Dual-Sensor Guard:** Checks Windows Thermal Zone (`Win32_PerfFormattedData_Counters_ThermalZoneInformation`, with `MSAcpi_ThermalZoneTemperature` fallback) and NVIDIA GPU temperatures every **30 seconds**.
+3. **Thermal Protection Mode (≥ 85 °C in v4.3):** Switches to the **Balanced** power plan, sets Windows maximum CPU performance to **60%** (55% on battery), closes selected background applications (`qBittorrent`, `IDMan`, `Discord`, `Spotify`, `OneDrive`, `Teams`, `Steam`, etc.), lowers CPU priority for selected heavy non-AI processes (while protecting designated AI/work apps), and shows a tray alert.
+4. **Automatic Recovery (≤ 72 °C in v4.3):** Restores normal **Balanced** CPU speed (100% AC / 90% battery) once the PC cools down.
 
 ### Thermal-Management Philosophy
 

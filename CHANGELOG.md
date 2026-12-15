@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.3 (2026-12-15)
+- Added `v4.3/thermal-guard.ps1`: upgraded intervention threshold from **80 °C / 68 °C** to **85 °C / 72 °C** (normal Balanced speed remains **100% AC / 90% DC**).
+- Added dual-sensor reading using `Win32_PerfFormattedData_Counters_ThermalZoneInformation` first (works with or without elevation), with `MSAcpi_ThermalZoneTemperature` fallback + `nvidia-smi` GPU temperature.
+- Added `v4.3/show-dashboard.ps1` & `v4.3/launch-dashboard.ps1`: adaptive, resizable, maximizable dark-mode live dashboard with large readable fonts, auto-detected hardware model names (Motherboard, CPU, RAM speed/part, GPU), instant Close button, 4s auto-refresh, and author signature (*Developed by Suresh Jonnalagadda*).
+- Added `v4.3/install-tasks.ps1`: zero-touch Task Scheduler setup with **Wake-from-Sleep** re-application (`UXTU --tctl-temp=85`, Event ID `1`) and **auto-restart** on failure (3x, no timeout).
+- Documented Lenovo `82K2` EC firmware fan-control limitation (`Fn + Q` modes only).
+
 ## Documentation update (2026-12-09)
 - Identified the actual tested laptop configuration as Lenovo IdeaPad Gaming 3 15ACH6, Windows 11 Pro, Ryzen 7 5800H, and NVIDIA GTX 1650, with UXTU + PawnIO used for the Ryzen 80 °C hardware cap.
 - Distinguished the user's tested UXTU + PawnIO setup from the optional status of those components for other users.
